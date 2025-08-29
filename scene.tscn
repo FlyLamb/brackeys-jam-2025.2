@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://jbx1vv5bld0f"]
+
+[ext_resource type="Script" uid="uid://bbwt536gk1s3h" path="res://bean.gd" id="1_ulcgi"]
+
+[sub_resource type="Environment" id="Environment_drvgu"]
+background_mode = 1
+background_color = Color(0.736517, 0.729769, 0.676363, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.736517, 0.729769, 0.676363, 1)
+tonemap_mode = 2
+fog_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ulcgi"]
+albedo_color = Color(0.636737, 0.0136278, 0.101926, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxogm"]
+material = SubResource("StandardMaterial3D_ulcgi")
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_drvgu"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nxogm"]
+albedo_color = Color(0.393297, 0.504244, 0.532276, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ulcgi"]
+material = SubResource("StandardMaterial3D_nxogm")
+radial_segments = 32
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nxogm"]
+
+[node name="Scene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_drvgu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(-0.834125, -0.496731, 0.239776, -0.0424827, 0.491278, 0.869966, -0.549936, 0.715475, -0.43089, 0.0123839, 5.26452, -2.91718)
+light_color = Color(1, 0.447059, 1, 1)
+shadow_enabled = true
+
+[node name="floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+mesh = SubResource("BoxMesh_nxogm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+shape = SubResource("BoxShape3D_drvgu")
+
+[node name="bean" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.81957, 2.11652, 0)
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_ulcgi")
+speed = 5.0
+jump_strength = 20.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bean"]
+mesh = SubResource("CapsuleMesh_ulcgi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bean"]
+shape = SubResource("CapsuleShape3D_nxogm")
+
+[node name="Camera3D" type="Camera3D" parent="bean"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.00193083, 0.572595, 0.0128293)
+far = 1000.0
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00473821, -0.00715947, -0.00598717)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.378833, 2.41744, -0.685358)
+use_collision = true
+size = Vector3(0.404297, 4.66937, 8.61792)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Node3D/CSGBox3D"]
+transform = Transform3D(0.101181, -1.06614, 0, 2.93564, 0.0367461, 0, 0, 0, 2.86396, 0.680444, -0.98674, 0.591247)
+operation = 2
+use_collision = true
+radius = 0.692383
+height = 1.80859
+sides = 64
